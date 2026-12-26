@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Monitoring Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>⚙ DevOps</h2>
+
+    <a href="#dashboard">Dashboard</a>
+    <a href="#servers">Servers</a>
+    <a href="#deployments">Deployments</a>
+    <a href="#activity">Activity</a>
+</div>
+
+<div class="main">
+
+    <header>
+        <h1>Monitoring Dashboard</h1>
+        <button id="themeBtn">🌙 Dark Mode</button>
+    </header>
+
+    <p class="subtitle">Welcome to your DevOps monitoring platform</p>
+
+    <!-- Statistics -->
+
+    <div class="cards" id="dashboard">
+
+        <div class="card">
+            <h3>Total Servers</h3>
+            <h1>4</h1>
+            <p>Registered servers</p>
+        </div>
+
+        <div class="card">
+            <h3>Running Servers</h3>
+            <h1 id="running">3</h1>
+            <p>Currently active</p>
+        </div>
+
+        <div class="card">
+            <h3>CPU Usage</h3>
+            <h1 id="cpu">45%</h1>
+            <p>Average utilization</p>
+        </div>
+
+        <div class="card">
+            <h3>Memory Usage</h3>
+            <h1 id="memory">62%</h1>
+            <p>Average utilization</p>
+        </div>
+
+    </div>
+
+    <!-- Server Management -->
+
+    <section id="servers">
+        <h2>Server Management</h2>
+
+        <div class="server-container">
+
+            <div class="server">
+                <h3>Web Server</h3>
+                <p>IP: 192.168.1.10</p>
+                <p>Status: <span class="status online">Running</span></p>
+                <button onclick="toggleServer(this)">Stop Server</button>
+            </div>
+
+            <div class="server">
+                <h3>Database Server</h3>
+                <p>IP: 192.168.1.11</p>
+                <p>Status: <span class="status online">Running</span></p>
+                <button onclick="toggleServer(this)">Stop Server</button>
+            </div>
+
+            <div class="server">
+                <h3>Application Server</h3>
+                <p>IP: 192.168.1.12</p>
+                <p>Status: <span class="status online">Running</span></p>
+                <button onclick="toggleServer(this)">Stop Server</button>
+            </div>
+
+            <div class="server">
+                <h3>Testing Server</h3>
+                <p>IP: 192.168.1.13</p>
+                <p>Status: <span class="status offline">Stopped</span></p>
+                <button onclick="toggleServer(this)">Start Server</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Deployment History -->
+
+    <section id="deployments">
+        <h2>Deployment History</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Application</th>
+                    <th>Version</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody id="deploymentTable">
+                <tr>
+                    <td>Frontend</td>
+                    <td>v1.0</td>
+                    <td class="success">Successful</td>
+                    <td>26 Dec 2026</td>
+                </tr>
+
+                <tr>
+                    <td>Backend</td>
+                    <td>v2.0</td>
+                    <td class="success">Successful</td>
+                    <td>25 Dec 2026</td>
+                </tr>
+
+                <tr>
+                    <td>Payment Service</td>
+                    <td>v1.2</td>
+                    <td class="failed">Failed</td>
+                    <td>24 Dec 2026</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <button onclick="addDeployment()">+ New Deployment</button>
+    </section>
+
+    <!-- Activity -->
+
+    <section id="activity">
+        <h2>System Activity</h2>
+        <ul id="activityList">
+            <li>Web Server is running</li>
+            <li>Database Server is running</li>
+            <li>Latest deployment successful</li>
+        </ul>
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
